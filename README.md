@@ -1,4 +1,16 @@
-# renut_nx_ultimate_installer
+# clos2-nx-installer
+
+The web installer of clos2-nx, the Switch port of Castlevania: Lords of Shadow 2 (Xbox 360). It is a copy of
+renut_nx_ultimate_installer, the installer template of the ultimate base
+([renut_nx_ultimate_base](https://github.com/ChanseyIsTheBest/renut_nx_ultimate_base)); the text below is the template's, with this
+game's facts here:
+
+- The player gives the page their own extracted disc (or its container), the title update 0.0.1.4 (required: the port is
+  recompiled from its code) and, if they own it, the Revelations and costume package.
+- 5,817 shaders are found in the player's `Data00.packed` and 1 in the DLC package (`release/sources.json`'s records).
+- The game's archives are zlib-compressed already: they are copied as they are.
+
+The template:
 
 The web installer for ports made from the ultimate base ([renut_nx_ultimate_base](https://github.com/ChanseyIsTheBest/renut_nx_ultimate_base)).
 A port forks it, edits `game.json` (and the page's colours and `icon.png`), fills `release/` with its NRO, and publishes it
@@ -16,7 +28,7 @@ on GitHub Pages. The page makes the whole Switch package from the player's own c
   browser's own encoders (WebCodecs). The base's `docs/media-compression.md` has the method and every port's figures.
 - **The zip**, streamed to a download as it is written (it can be bigger than the browser's memory).
 
-The example in this repository is Beautiful Katamari, the base's own game: the base's NRO built with
+The template's own example is Beautiful Katamari, the base's game: the base's NRO built with
 `-DBANJO_RENUT_RELEASE_SHADERS=ON`, its 195 shaders (111 in `default.xex`, 84 in the models of `d02.dat`-`d05.dat`).
 
 ## Making a port's installer
