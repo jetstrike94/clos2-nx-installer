@@ -7,7 +7,7 @@ game's facts here:
 
 - The player gives the page their own extracted disc (or its container), the title update 0.0.1.4 (required: the port is
   recompiled from its code) and, if they own it, the Revelations and costume package.
-- 5,817 shaders are found in the player's `Data00.packed` and 1 in the DLC package (`release/sources.json`'s records).
+- 5,817 shaders are found in the player's `Data00.packed` and 1 in the DLC package (the records are the port's `tools/clos2_shader_files.py`).
 - The game's archives are zlib-compressed already: they are copied as they are.
 
 The template:
