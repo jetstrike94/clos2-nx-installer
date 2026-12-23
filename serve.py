@@ -23,6 +23,10 @@ TYPES = {'.mjs': 'text/javascript', '.js': 'text/javascript', '.wasm': 'applicat
 
 class Handler(http.server.SimpleHTTPRequestHandler):
     extensions_map = {**http.server.SimpleHTTPRequestHandler.extensions_map, **TYPES}
+    # da2-nx-installer (2026-12-23): connections stay open (every answer has its length). A new one for each small read failed
+    # now and then in Chrome (ERR_CONNECTION_FAILED), and the browser test stopped there.
+    protocol_version = 'HTTP/1.1'
+    disable_nagle_algorithm = True
     test_files = None
     test_packages = None
     test_out = None
@@ -146,4 +150,7 @@ if __name__ == '__main__':
     port = int(args[0]) if args else 8193
     root = args[1] if len(args) > 1 else '.'
     handler = functools.partial(Handler, directory=root)
+    # da2-nx-installer (2026-12-23): five waiting connections, the default, are too few for the worker's reads: Windows resets
+    # the others, and the browser test stopped with "Failed to fetch" at 1 GB.
+    http.server.ThreadingHTTPServer.request_queue_size = 512
     http.server.ThreadingHTTPServer(('127.0.0.1', port), handler).serve_forever()

@@ -133,7 +133,16 @@ def main():
     # the native package's, trained on the shaders' GLSL: in ssasr-nx's app/out/renut_switch_release/sd/deko3d_glsl.bin
     # at byte 32, right after the header, its size at byte 12). Not copied to the SD card.
     ap.add_argument('--glsl-dict', default=None, help='release/deko3d_glsl.dict: the shaders\' zstd dictionary')
+    ap.add_argument('--stale-tools', action='store_true', help="release although the page's shader tools are not the port's")
     a = ap.parse_args()
+    # da2-nx-installer (2026-12-23): the page's shader tools must be the port's, else its shaders are not (tool_sources.py)
+    sys.path.insert(0, os.path.join(HERE, 'tools'))
+    import tool_sources
+    bad = tool_sources.stale(a.port)
+    if bad:
+        print('\n'.join(bad))
+        if not a.stale_tools:
+            sys.exit('make_release: the page\'s shader tools are out of date (above)')
     if a.variant_bytes is None:  # the 1.0.1 cache's mean, raw or compressed (6.23x at zstd 19 against its dictionary)
         a.variant_bytes = 2190 if a.dksh_dict else 13645
     game_cfg = json.load(open(os.path.join(HERE, 'game.json'), encoding='utf-8'))

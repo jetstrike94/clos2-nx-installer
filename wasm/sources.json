@@ -1,0 +1,10 @@
+{
+ "renut_hlsl": {
+  "sources": "1a09c663a147ccf59b8ac94d38ec6182234db8c213bf44dd6c0b7bb27a203d6f",
+  "wasm": "2501744ea9525f0a27243afdabc1c6f544f6aa9dfc0890c786bee8cebd797445"
+ },
+ "uam": {
+  "sources": "b777219a10bb06a3b075646f54773724da9eb89db6447b9669d334a257051616",
+  "wasm": "f4fbd723337cc13f11cf01cf33e63546ada800ea6da6832d24aa79762bf1a27f"
+ }
+}

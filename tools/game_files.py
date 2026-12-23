@@ -9,6 +9,10 @@ the build of a manifest made before:
 The build is the one whose default.xex is that folder's. The list is every file in the folder (path -> size, paths with
 '/'), less those game.json's "skip" leaves out of the package. The disc's own extras ($SystemUpdate, $TitleUpdate,
 nxeart, AvatarAssetPack) are listed if there, but the page never requires them, nor what game.json's "optional" names.
+
+da2-nx-installer (2026-12-23): a folder the port was run from also has files the port's runtime wrote there
+(achievements/names.toml, the base's port 553). They are not the game's: left out here, or the page refuses every disc
+image ("1 of the game's 4284 files is missing: achievements/").
 """
 import hashlib
 import json
@@ -20,9 +24,13 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MANIFEST = os.path.join(HERE, 'release', 'manifest.json')
 
 
+# What the port's runtime writes into the folder it runs from: never the game's own.
+RUNTIME_FILES = (r'achievements/(names|[0-9A-F]{8})\.toml',)
+
+
 def game_files(folder, skip=()):
-    """{ path: size } of every file under 'folder', sorted, those a 'skip' pattern names left out."""
-    res = [re.compile(p, re.IGNORECASE) for p in skip]
+    """{ path: size } of every file under 'folder', sorted, those a 'skip' pattern names left out, and RUNTIME_FILES."""
+    res = [re.compile(p, re.IGNORECASE) for p in (*skip, *RUNTIME_FILES)]
     out = {}
     for dirpath, _, names in os.walk(folder):
         for n in names:
@@ -48,6 +56,11 @@ def main():
     if not builds:
         sys.exit(f'no build in release/manifest.json has this default.xex (SHA-256 {xex_sha})')
     files = game_files(folder, game.get('skip', []))
+    # da2-nx-installer (2026-12-23): the title update's files are not the game's, as in tools/make_release.py
+    update = builds[0].get('update')
+    if update:
+        names = {k.lower() for k in update['files']} | {'default.xexp'}
+        files = {k: v for k, v in files.items() if k.lower() not in names}
     builds[0]['game_files'] = files
     with open(MANIFEST, 'w', encoding='utf-8', newline='\n') as f:
         json.dump(manifest, f, indent=2)
