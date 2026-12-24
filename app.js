@@ -156,15 +156,19 @@ async function chooseDlc(list) {
   const kept = [];
   let skipped = 0;
   for (const e of list) {
-    const magic = String.fromCharCode(...new Uint8Array(await e.file.slice(0, 4).arrayBuffer()));
-    if (e.size >= 0x1000 && (magic === 'LIVE' || magic === 'PIRS' || magic === 'CON ')) kept.push(e);
+    const head = new Uint8Array(await e.file.slice(0, 0x348).arrayBuffer());
+    const magic = String.fromCharCode(...head.subarray(0, 4));
+    // clos2-nx-installer (2026-12-24): content type 2 (marketplace content, big-endian at 0x344) only, as the game's own reader
+    // takes them: an Xbox 360's 00000002 folder often holds the title update (type 000B0000) beside the DLC.
+    const isDlc = head.length === 0x348 && head[0x344] === 0 && head[0x345] === 0 && head[0x346] === 0 && head[0x347] === 2;
+    if (e.size >= 0x1000 && (magic === 'LIVE' || magic === 'PIRS' || magic === 'CON ') && isDlc) kept.push(e);
     else skipped++;
   }
   const total = kept.reduce((n, e) => n + e.size, 0);
   dlcChosen.textContent = `${kept.length} package${kept.length === 1 ? '' : 's'}, ${formatSize(total)}` +
     (skipped ? ` (${skipped} other file${skipped === 1 ? '' : 's'} left out)` : '');
   if (!kept.length) {
-    show('bad', 'None of these is an Xbox 360 package.', dlcDetected);
+    show('bad', 'None of these is an Xbox 360 DLC package.', dlcDetected);
     return;
   }
   show('good', `${kept.length} DLC package${kept.length === 1 ? '' : 's'} will go to switch/${g.package}/dlc/.`, dlcDetected);
