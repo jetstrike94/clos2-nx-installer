@@ -86,6 +86,9 @@ def generic_records(raw):
         codec = r.get('codec') or ('cpdb' if r.get('compressed') else 'raw')
         rec = {'file': r.get('file') or r['archive'], 'offset': r['offset'], 'stored': r['stored'],
                'size': r['size'], 'codec': codec, 'containers': []}
+        # clos2-nx-installer (2026-12-24): a record of a DLC package (lib/sources.js). Without them the page looked for the
+        # package among the disc's files and called a game without the DLC incomplete.
+        rec.update({k: r[k] for k in ('root', 'optional') if k in r and r[k] != 'game'})
         for c in r['containers']:
             cont = {'at': c['at'], 'length': c['length'], 'sha256': c['sha256']}
             if 'phys_at' in c:  # blur-nx: a container whose microcode is elsewhere in the record (lib/sources.js)
