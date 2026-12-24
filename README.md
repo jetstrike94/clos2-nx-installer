@@ -9,6 +9,9 @@ game's facts here:
   recompiled from its code) and, if they own it, the Revelations and costume package.
 - 5,817 shaders are found in the player's `Data00.packed` and 1 in the DLC package (the records are the port's `tools/clos2_shader_files.py`).
 - The game's archives are zlib-compressed already: they are copied as they are.
+- `test/full_node.mjs --native-glsl` says "863 the same, 4954 differ": only the spelling. The page's SPIRV-Cross splits and numbers
+  its intermediate values otherwise than the port's own; compiled by the console's compiler both forms give the same bytes
+  (the port's docs/clos2-notes.md, section 25).
 
 The template:
 
