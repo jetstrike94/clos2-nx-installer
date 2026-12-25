@@ -144,6 +144,15 @@ async function choose(list, what) {
   updateCreate();
 }
 
+// clos2-nx-installer (2026-12-25): what an Xbox 360 package holds (its content type, big-endian at 0x344); -1: not a package
+const CONTENT_DLC = 0x00000002, CONTENT_UPDATE = 0x000B0000;
+async function contentType(file) {
+  const head = new Uint8Array(await file.slice(0, 0x348).arrayBuffer());
+  const magic = String.fromCharCode(...head.subarray(0, 4));
+  if (file.size < 0x1000 || (magic !== 'LIVE' && magic !== 'PIRS' && magic !== 'CON ')) return -1;
+  return new DataView(head.buffer).getUint32(0x344);
+}
+
 // The DLC: Xbox 360 packages ("LIVE", "PIRS" or "CON "), copied whole to switch/<package>/dlc/; the game installs them.
 async function chooseDlc(list) {
   dlc = [];
@@ -154,24 +163,25 @@ async function chooseDlc(list) {
     return;
   }
   const kept = [];
-  let skipped = 0;
+  let skipped = 0, updates = 0;
   for (const e of list) {
-    const head = new Uint8Array(await e.file.slice(0, 0x348).arrayBuffer());
-    const magic = String.fromCharCode(...head.subarray(0, 4));
-    // clos2-nx-installer (2026-12-24): content type 2 (marketplace content, big-endian at 0x344) only, as the game's own reader
-    // takes them: an Xbox 360's 00000002 folder often holds the title update (type 000B0000) beside the DLC.
-    const isDlc = head.length === 0x348 && head[0x344] === 0 && head[0x345] === 0 && head[0x346] === 0 && head[0x347] === 2;
-    if (e.size >= 0x1000 && (magic === 'LIVE' || magic === 'PIRS' || magic === 'CON ') && isDlc) kept.push(e);
+    // clos2-nx-installer (2026-12-24): marketplace content only, as the game's own reader takes them: an Xbox 360's
+    // 00000002 folder often holds the title update beside the DLC. That one has its own field (2026-12-25).
+    const type = await contentType(e.file);
+    if (type === CONTENT_DLC) kept.push(e);
+    else if (type === CONTENT_UPDATE) updates++;
     else skipped++;
   }
+  const field = $('update-step').hidden ? '' : `, step ${parseInt($('update-step').querySelector('.n').textContent, 10)}`;
+  const elsewhere = updates ? ` The title update found here is not DLC and was left out${update ? '' : `: choose it in its own field${field}`}.` : '';
   const total = kept.reduce((n, e) => n + e.size, 0);
   dlcChosen.textContent = `${kept.length} package${kept.length === 1 ? '' : 's'}, ${formatSize(total)}` +
     (skipped ? ` (${skipped} other file${skipped === 1 ? '' : 's'} left out)` : '');
   if (!kept.length) {
-    show('bad', 'None of these is an Xbox 360 DLC package.', dlcDetected);
+    show('bad', `None of these is an Xbox 360 DLC package.${elsewhere}`, dlcDetected);
     return;
   }
-  show('good', `${kept.length} DLC package${kept.length === 1 ? '' : 's'} will go to switch/${g.package}/dlc/.`, dlcDetected);
+  show('good', `${kept.length} DLC package${kept.length === 1 ? '' : 's'} will go to switch/${g.package}/dlc/.${elsewhere}`, dlcDetected);
   dlc = kept;
 }
 
@@ -218,6 +228,13 @@ updateInput.addEventListener('change', async (event) => {
   event.target.value = '';
   if (!file) return;
   try {
+    if (await contentType(file) === CONTENT_DLC) {
+      update = null;
+      updateCreate();
+      updateChosen.textContent = file.name;
+      show('bad', `${file.name} is a DLC package, not the title update: choose it in the DLC field.`, updateDetected);
+      return;
+    }
     const files = await packageFiles(file);
     if (!files) {
       updateChosen.textContent = file.name;
@@ -247,6 +264,7 @@ updateFolderInput.addEventListener('change', async (event) => {
     }
     // a folder with the package in it (as the console keeps it): the first package of the folder that is the update
     for (const f of files.filter((x) => x.size >= 0x1000).slice(0, 64)) {
+      if (await contentType(f) === CONTENT_DLC) continue;  // clos2: DLC beside it (Revelations: 827 MB) would be read whole
       const inside = await packageFiles(f);
       if (inside && inside.some((x) => x.path.toLowerCase() === 'default.xexp')) {
         await chooseUpdate(inside, `${top}: ${f.name}`);

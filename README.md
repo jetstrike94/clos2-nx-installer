@@ -8,6 +8,9 @@ game's facts here:
 - The player gives the page their own extracted disc (or its container), the title update 0.0.1.4 (required: the port is
   recompiled from its code) and, if they own them, the DLC packages (Revelations, Armored Dracula Costume, Dark Dracula
   Costume, Relic Rune Pack).
+- The update and the DLC have a field each (steps 2 and 3). A console's `00000002` folder holds both side by side: each field takes only its own
+  kind (the package's content type) and names the other's. `test/page_click_node.mjs` with that folder tries every mix-up.
+- Opened by a double click the page cannot run; it says so and how to start it (`serve.py`, below).
 - 5,817 shaders are found in the player's `Data00.packed` and 1 in the Revelations package (the records are the port's `tools/clos2_shader_files.py`).
 - The game's archives are zlib-compressed already: they are copied as they are.
 - `test/full_node.mjs --native-glsl` says "863 the same, 4954 differ": only the spelling. The page's SPIRV-Cross splits and numbers
