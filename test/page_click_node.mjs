@@ -77,7 +77,7 @@ if (process.env.FIELDS_ONLY) { ws.close(); process.exit(); }
 console.log('options:', await run(`[...document.querySelectorAll('.option:not([hidden]) > input')].map((i) => i.id + '=' + i.checked).join(' ')`));
 if (await run(`document.getElementById('create').disabled`)) throw new Error('the button stays off');
 await run(`document.getElementById('create').click()`);
-await until('the end', `/Finished in|Error:/.test(document.getElementById('log').textContent)`, 1500);
+await until('the end', `/Finished in|Error:/.test(document.getElementById('log').textContent)`, 7200);
 console.log(await run(`[...document.getElementById('log').children].map((d) => d.textContent).slice(-12).join('\\n')`));
 for (let i = 0; i < 240 && download.state !== 'completed'; ++i) await sleep(500);
 console.log(`browser: ${download.state}, ${download.receivedBytes} bytes`);

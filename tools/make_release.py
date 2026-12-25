@@ -136,6 +136,10 @@ def main():
     # the native package's, trained on the shaders' GLSL: in ssasr-nx's app/out/renut_switch_release/sd/deko3d_glsl.bin
     # at byte 32, right after the header, its size at byte 12). Not copied to the SD card.
     ap.add_argument('--glsl-dict', default=None, help='release/deko3d_glsl.dict: the shaders\' zstd dictionary')
+    # clos2-nx-installer (2026-12-25): no dictionary in the release at all (one trained on the game's shaders holds pieces of
+    # them): the page makes both from the player's own shaders (lib/zstd.js joinDict)
+    ap.add_argument('--own-dicts', default=None, metavar='GLSL_KB:DKSH_KB',
+                    help="the page makes the shaders' and the variants' dictionaries itself, of these sizes (1024:512)")
     ap.add_argument('--stale-tools', action='store_true', help="release although the page's shader tools are not the port's")
     a = ap.parse_args()
     # da2-nx-installer (2026-12-23): the page's shader tools must be the port's, else its shaders are not (tool_sources.py)
@@ -146,8 +150,10 @@ def main():
         print('\n'.join(bad))
         if not a.stale_tools:
             sys.exit('make_release: the page\'s shader tools are out of date (above)')
+    if a.own_dicts and (a.glsl_dict or a.dksh_dict):
+        sys.exit('--own-dicts replaces --glsl-dict and --dksh-dict')
     if a.variant_bytes is None:  # the 1.0.1 cache's mean, raw or compressed (6.23x at zstd 19 against its dictionary)
-        a.variant_bytes = 2190 if a.dksh_dict else 13645
+        a.variant_bytes = 2190 if a.dksh_dict or a.own_dicts else 13645
     game_cfg = json.load(open(os.path.join(HERE, 'game.json'), encoding='utf-8'))
     image = open(a.image or os.path.join(a.port, 'out', 'renut_image.bin'), 'rb').read()
     dump = a.dump or os.path.join(a.port, 'out', 'renut_shader_dump')
@@ -281,6 +287,13 @@ def main():
         build['dksh_level'] = a.dksh_level
     elif os.path.exists(os.path.join(REL, 'deko3d_shaders.dict')):
         os.remove(os.path.join(REL, 'deko3d_shaders.dict'))
+
+    if a.own_dicts:
+        glsl_kb, dksh_kb = (int(x) for x in a.own_dicts.split(':'))
+        if not 0 < glsl_kb <= 4096 or not 0 < dksh_kb <= 4096:
+            sys.exit('--own-dicts: 1 to 4096 KB each (the NRO reads no bigger dictionary)')
+        build['own_dicts'] = {'glsl': glsl_kb << 10, 'dksh': dksh_kb << 10}
+        build['dksh_level'] = a.dksh_level
 
     path = os.path.join(REL, 'manifest.json')
     manifest = {'version': a.version, 'builds': []}

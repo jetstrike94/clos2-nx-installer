@@ -16,6 +16,11 @@ game's facts here:
 - `test/full_node.mjs --native-glsl` says "863 the same, 4954 differ": only the spelling. The page's SPIRV-Cross splits and numbers
   its intermediate values otherwise than the port's own; compiled by the console's compiler both forms give the same bytes
   (the port's docs/clos2-notes.md, section 25).
+- The release (0.2.0, 2026-12-25) is the port's final build (PGO + LTO) without the game's shaders, and 70,473 shader variants: the recorded ones and the
+  predicted ones, as in the port's own packages. The whole zip with the DLC took 13 to 14 minutes on a PC with 16 threads: 4.97 GB, 75 MB of it the compiled variants, 16 MB the texts.
+- No zstd dictionary is in the release: one trained on the game's shaders holds pieces of them. The page makes both dictionaries from the player's own
+  shaders (`make_release.py --own-dicts 1024:512`, below). `deko3d_glsl.bin` and `deko3d_shaders.bin` of one package belong together (a variant's key is
+  the hash of its text).
 
 The template:
 
@@ -173,6 +178,12 @@ compressed to save space"):
   (banjo-nx's version 2 package reader), so nothing is read from the card while the game runs.
 - `lib/build.js` makes a variant's text when it is compiled: every text at once ran Node out of memory with a list
   that size.
+
+**Dictionaries made by the page** (clos2-nx-installer, 2026-12-25): `--own-dicts GLSL_KB:DKSH_KB` in place of `--glsl-dict` and `--dksh-dict`. A trained
+dictionary is made of pieces of the game's shaders, which a public page should not carry. With this the page joins some of the player's own shader texts,
+evenly spread, into one dictionary, and some variants compiled first into the other (`lib/zstd.js` `joinDict`; no zstd magic number, so zstd and the NRO
+take them as plain content). On Lords of Shadow 2 they pack as well as the trained ones: texts 10.9 times at 1 MB, variants 4.8 times at 512 KB (trained, at
+128 KB: 11.3 and 4.3). The NRO reads up to 4 MB each. The base's Python tools read such a file with `ZstdDict(..., is_raw=True)`.
 
 **Disc images with a title update** (ssasr-nx-installer, 2026-11-30): a port's own game folder may hold the title
 update's `default.xexp` beside `default.xex`. `tools/make_release.py --update` leaves it out of the game's file list
