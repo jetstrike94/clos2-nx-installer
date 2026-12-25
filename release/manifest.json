@@ -1,11 +1,11 @@
 {
-  "version": "0.2.1",
+  "version": "1.0",
   "builds": [
     {
       "edition": "Xbox 360 disc",
       "xex_sha256": "54bc9cddc331cf2a346417eb4da0c0596a0db7f1b7ab43906296862be3863382",
       "nro": "clos2-nx.nro",
-      "nro_sha256": "59bd7c04d0e7dcd47c9911e1b4eab4d97770331522cf1ec807b95e8d450c7879",
+      "nro_sha256": "4deede6164c763630eae7c1298d87be57fd8f42e0d615a157d3bfd3eb711f500",
       "game_files": {
         "Data00.packed": 2938509476,
         "Data01.packed": 4725316,

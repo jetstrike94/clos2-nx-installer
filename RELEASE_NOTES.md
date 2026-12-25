@@ -1,4 +1,4 @@
-# clos2-nx 0.2.1
+# clos2-nx 1.0
 
 25 December 2026
 
@@ -25,14 +25,14 @@ choose is uploaded.
 - Your Xbox 360 disc of the game, as an `.iso` or an extracted folder
 - Title update 1 (required)
 - The DLC packages (optional)
-- A PC with Chrome or Edge, and Python to start the page
+- A PC with Chrome or Edge
 - About 5 GB for the package, on the PC and on the SD card
 
 The page checks your files. So far it accepts one edition of the disc only, and refuses any other `default.xex` with a message.
 
 ## How to install
 
-1. In the installer's folder run `python serve.py 8193 .` and open `http://127.0.0.1:8193/` in Chrome or Edge.
+1. Open the [web installer](https://jetstrike94.github.io/clos2-nx-installer/) in Chrome or Edge.
 2. Choose the game, the title update and, if you have them, the DLC packages.
 3. Leave "Compile the shaders" ticked and create the zip. This took about 14 minutes on a PC with 16 threads. Keep the window
    visible: Windows can slow a hidden one down a lot.
@@ -62,8 +62,9 @@ ran at 30 to 37 fps standing still and at 29.6 fps in the one fight measured. He
 
 ## Changes
 
-### 0.2.1
+### 1.0
 
+- The first public release.
 - Fixed a rare black screen at the start that could crash the whole Switch. It was seen once. The game now waits when the system is
   short of memory entries, and if that does not help it closes and writes the reason to `logs/rex/rex_crash.log`.
 
