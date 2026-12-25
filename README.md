@@ -16,7 +16,7 @@ game's facts here:
 - `test/full_node.mjs --native-glsl` says "863 the same, 4954 differ": only the spelling. The page's SPIRV-Cross splits and numbers
   its intermediate values otherwise than the port's own; compiled by the console's compiler both forms give the same bytes
   (the port's docs/clos2-notes.md, section 25).
-- The release (0.2.0, 2026-12-25) is the port's final build (PGO + LTO) without the game's shaders, and 70,473 shader variants: the recorded ones and the
+- The release (0.2.1, 2026-12-25; 0.2.0 with a fix for a rare black start that took the console down) is the port's final build (PGO + LTO) without the game's shaders, and 70,473 shader variants: the recorded ones and the
   predicted ones, as in the port's own packages. The whole zip with the DLC took 13 to 14 minutes on a PC with 16 threads: 4.97 GB, 75 MB of it the compiled variants, 16 MB the texts.
 - No zstd dictionary is in the release: one trained on the game's shaders holds pieces of them. The page makes both dictionaries from the player's own
   shaders (`make_release.py --own-dicts 1024:512`, below). `deko3d_glsl.bin` and `deko3d_shaders.bin` of one package belong together (a variant's key is
