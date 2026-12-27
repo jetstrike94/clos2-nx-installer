@@ -1,8 +1,8 @@
-# clos2-nx 1.0
+# clos2-nx 1.0.1
 
-25 December 2026
+27 December 2026
 
-Castlevania: Lords of Shadow 2 (Xbox 360) for the Nintendo Switch. This is the first release, and an early one: the first part of the
+Castlevania: Lords of Shadow 2 (Xbox 360) for the Nintendo Switch. This is an early release: the first part of the
 game has been played on a Switch, the rest has not been tested yet.
 
 The installer builds the Switch package in your browser from your own copy of the game. No game files are included, and nothing you
@@ -48,7 +48,7 @@ The page checks your files. So far it accepts one edition of the disc only, and 
 | Both costumes and the start of Revelations | Played on a Switch |
 | Everything after the Sciences District | **Not tested** |
 | The rest of Revelations | Not tested on a Switch |
-| Playing on the TV | Not tested on a Switch, only in an emulator |
+| Playing on the TV | The menu book was checked on a Switch, longer play only in an emulator |
 
 **Speed**, handheld at normal clocks: the opening fights stayed between 29 and 30 fps. In the Sciences District, with the cap off, it
 ran at 30 to 37 fps standing still and at 29.6 fps in the one fight measured. Heavier places may fall below 30.
@@ -60,7 +60,16 @@ ran at 30 to 37 fps standing still and at 29.6 fps in the one fight measured. He
   Switch's B button accepts.
 - The game pauses for a second or two after you press Start on the title screen, when Revelations is installed.
 
+## Updating from 1.0
+
+Only the program changed. Download [clos2-nx.nro](https://jetstrike94.github.io/clos2-nx-installer/release/clos2-nx.nro) and replace
+the one in `/switch/clos2-nx/` on the SD card. Your saves, settings and shaders stay, and the forwarder keeps working.
+
 ## Changes
+
+### 1.0.1
+
+- Fixed the black pages of the menu book when the Switch is docked.
 
 ### 1.0
 
