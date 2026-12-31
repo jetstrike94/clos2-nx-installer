@@ -74,9 +74,10 @@ the shader files changed too, and with the old ones the game stops now and then 
 - Faster: one scene went from about 37 to 45 fps in handheld mode, with the cap off.
 - On the TV the game draws at up to 1600x900 and lowers the resolution by itself, down to 720 lines, to hold 30 fps. It was 1024x720 before.
   Start the game in the dock for the full width.
-- 95,355 shader variants are compiled in the browser, up from 70,473.
+- 95,361 shader variants are compiled in the browser, up from 70,473.
 - CMAA2 as another kind of edge smoothing, and a "Dynamic" choice for frame generation.
 - Overlays such as Status Monitor show the resolution the game really draws at.
+- Taking the Switch out of the dock while playing no longer leaves the GPU at its slow speed (one place ran at 26 fps instead of 30).
 
 ### 1.0.1
 

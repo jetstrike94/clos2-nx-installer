@@ -5,7 +5,7 @@
       "edition": "Xbox 360 disc",
       "xex_sha256": "54bc9cddc331cf2a346417eb4da0c0596a0db7f1b7ab43906296862be3863382",
       "nro": "clos2-nx.nro",
-      "nro_sha256": "9d4baa328f7b826f47dd35d0e56532673abcccf612bfb3c6ce40a300de6ac65e",
+      "nro_sha256": "54d9ef4d3a0214a65b4616feaaec258cad43d3bb330e21b258bfc65976661241",
       "game_files": {
         "Data00.packed": 2938509476,
         "Data01.packed": 4725316,
@@ -81984,16 +81984,16 @@
         ],
         "nro": []
       },
-      "variants_sha256": "b9615b821e4861c86b999f83d4ef5c80ec83bb8ac85a888cbc680e939fdeef68",
+      "variants_sha256": "7c03351f10d034d3bea9c6ca7a27ab7386b1f75ec0ba1d61345eb0e26064081d",
       "coverage": [
         {
           "name": "77",
           "file": "variants.txt",
           "min_score": 0.01,
-          "sha256": "b9615b821e4861c86b999f83d4ef5c80ec83bb8ac85a888cbc680e939fdeef68",
-          "variants": 95355,
-          "total": 95355,
-          "card_bytes": 110611800
+          "sha256": "7c03351f10d034d3bea9c6ca7a27ab7386b1f75ec0ba1d61345eb0e26064081d",
+          "variants": 95361,
+          "total": 95361,
+          "card_bytes": 110618760
         }
       ],
       "files": [
@@ -82010,7 +82010,7 @@
       },
       "dksh_level": 19,
       "deko3d_glsl_sha256": "f5d8dc2abd2fbe2cb29ab6065ac9ee59acfbc41e998f755e689c4e949ecc4478",
-      "deko3d_shaders_sha256": "539d3681f88a9867dbc4001debf1576b030e3f65ee91e939084386b3bcc33dd0"
+      "deko3d_shaders_sha256": "e1c1a2accb61ea87a41d1da9a57d5783bf78421a48dbe652a74a0690cffd2042"
     }
   ],
   "shader_common_sha256": "5867ba7b6124236e68042836c4b09ea4a9c4403261a70a64a2583ef6b13914c5"
