@@ -50,7 +50,7 @@ The page checks your files. So far it accepts one edition of the disc only, and 
 | Everything after the Sciences District | **Not tested** |
 | The rest of Revelations | Not tested on a Switch |
 | Playing on the TV | Two places and docking while playing were tested on a Switch, no long play |
-| Taking the Switch out of the dock while playing | Not tested |
+| Taking the Switch out of the dock while playing | Tested in one place on a Switch, twice in a row: 30 fps each time |
 
 **Speed** at normal clocks, standing still in two places (Sciences District and teleport room): 30 fps on the TV with the default settings,
 at 1600x900 and 1472x828. Handheld with the cap off: 45 and 42 fps. A short cutscene dipped to 28.6 fps. Heavier places may fall below 30.
