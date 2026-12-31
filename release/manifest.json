@@ -1,11 +1,11 @@
 {
-  "version": "1.0.1",
+  "version": "1.1",
   "builds": [
     {
       "edition": "Xbox 360 disc",
       "xex_sha256": "54bc9cddc331cf2a346417eb4da0c0596a0db7f1b7ab43906296862be3863382",
       "nro": "clos2-nx.nro",
-      "nro_sha256": "bdf0e81674c192aac1a75511056fc9e1277d530d155b22217bf4f20dce30ff4f",
+      "nro_sha256": "9d4baa328f7b826f47dd35d0e56532673abcccf612bfb3c6ce40a300de6ac65e",
       "game_files": {
         "Data00.packed": 2938509476,
         "Data01.packed": 4725316,
@@ -81984,16 +81984,16 @@
         ],
         "nro": []
       },
-      "variants_sha256": "01d0a37baa44b72a3c8736bff2d8a3b088e3add42c9f2dab8c9e46cb3c85be8c",
+      "variants_sha256": "b9615b821e4861c86b999f83d4ef5c80ec83bb8ac85a888cbc680e939fdeef68",
       "coverage": [
         {
           "name": "77",
           "file": "variants.txt",
           "min_score": 0.01,
-          "sha256": "01d0a37baa44b72a3c8736bff2d8a3b088e3add42c9f2dab8c9e46cb3c85be8c",
-          "variants": 70473,
-          "total": 70473,
-          "card_bytes": 77520300
+          "sha256": "b9615b821e4861c86b999f83d4ef5c80ec83bb8ac85a888cbc680e939fdeef68",
+          "variants": 95355,
+          "total": 95355,
+          "card_bytes": 110611800
         }
       ],
       "files": [
@@ -82001,7 +82001,7 @@
           "path": "pipeline_list.bin",
           "source": "pipeline_list.bin",
           "with_cache": true,
-          "sha256": "2e5b1410c8b7d63fc245242559d4ec1fc7c80221238eef072999581c55fc9a2a"
+          "sha256": "96de2c21ca260f91425588a4515e6f0aa5a067195c8d7bd4da1e93940b22e61f"
         }
       ],
       "own_dicts": {
@@ -82009,9 +82009,9 @@
         "dksh": 524288
       },
       "dksh_level": 19,
-      "deko3d_glsl_sha256": "9c873d11e7ad81a3d99018fc2bf5b16761721bcb25277d6909e1bc529f115464",
-      "deko3d_shaders_sha256": "a43115356c0b6d579e86e1d143c0b2ddc868c2f80b3f410ecf103179d486b40e"
+      "deko3d_glsl_sha256": "f5d8dc2abd2fbe2cb29ab6065ac9ee59acfbc41e998f755e689c4e949ecc4478",
+      "deko3d_shaders_sha256": "539d3681f88a9867dbc4001debf1576b030e3f65ee91e939084386b3bcc33dd0"
     }
   ],
-  "shader_common_sha256": "8cfc913d4a62fdb0ed8f5fd8c836cc266feab5921c8f6f3270f9c524b3df4d5c"
+  "shader_common_sha256": "5867ba7b6124236e68042836c4b09ea4a9c4403261a70a64a2583ef6b13914c5"
 }
